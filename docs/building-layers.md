@@ -23,10 +23,10 @@ title: Building the layers
     - authentification and authorisation (tokens, ssh, VPN, IP whitelisting)
 
 #### Coding:
-- Data ingestion
+- [X] Data ingestion
 
 #### Validating
-- Data completenes and schmea checks
+- [X] Data completeness and schema checks
 
 #### Docs and versions:
-- documentation and versioning in git
+- [X] documentation and versioning in git

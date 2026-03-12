@@ -27,7 +27,7 @@ title: Data Warehouse Project
       - [X] Naming convention
 
 - [ ] Build layers
-      - [ ] Bronze
+      - [X] Bronze
       - [ ] Silver
       - [ ] Gold
 ---
