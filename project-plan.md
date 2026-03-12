@@ -13,7 +13,7 @@ title: Data Warehouse Project
 ## Project Tasks
 
 - [X] Requirements
-      - [ ] Requirement analysis and comprehension
+      - [X] Requirement analysis and comprehension
         - [X] Data warehouse
 
 - [X] Data Architecture Design
@@ -21,10 +21,10 @@ title: Data Warehouse Project
             - [X] Medallion
       - [X] Design layers
 
-- [ ] Project Init
-      - [ ] Git repo outline
-      - [ ] DB Schema
-      - [ ] Naming convention :: snake_case
+- [X] Project Init
+      - [X] Git repo outline
+      - [X] DB Schema
+      - [X] Naming convention
 
 - [ ] Build layers
       - [ ] Bronze
