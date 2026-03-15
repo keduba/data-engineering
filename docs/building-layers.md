@@ -4,6 +4,8 @@ title: Building the layers
 
 ## Bronze layer
 
+### Steps
+
 #### Analysing:
 - Interview the source system experts
 - Business context/ownership
@@ -30,3 +32,29 @@ title: Building the layers
 
 #### Docs and versions:
 - [X] documentation and versioning in git
+
+## Silver layer
+
+### Steps
+
+#### Analysis
+- Explore and understand the data
+
+#### Code
+- Data cleansing
+  -  Check the quality of Bronze
+  -  Write data transfromations
+  -  Insert in here :: Silver
+
+#### Validating
+- Data correctness check
+
+#### Documents and versions
+- Data documentation and git versions
+
+
+
+
+
+
+
