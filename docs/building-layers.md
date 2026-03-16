@@ -45,6 +45,7 @@ title: Building the layers
   -  Check the quality of Bronze
   -  Write data transfromations
   -  Insert in here :: Silver
+  -  Write metadata column
 
 #### Validating
 - Data correctness check
@@ -52,7 +53,12 @@ title: Building the layers
 #### Documents and versions
 - Data documentation and git versions
 
-
+#### Business Rules
+- Sales can't be null, zero or negative
+- Sales = quantity * price
+- ? Sales < 0, quantiyt * price
+- ? Price in (0, NULL), Sales / quantity
+- ? Price < 0, ABS(Price)
 
 
 
