@@ -28,7 +28,7 @@ title: Data Warehouse Project
 
 - [ ] Build layers
       - [X] Bronze
-      - [ ] Silver
+      - [X] Silver
       - [ ] Gold
 ---
 

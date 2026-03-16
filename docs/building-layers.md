@@ -60,7 +60,44 @@ title: Building the layers
 - ? Price in (0, NULL), Sales / quantity
 - ? Price < 0, ABS(Price)
 
+## Gold Layer
+
+### Steps
+
+#### Analysis
+- Explore business objectives
+
+#### Code
+- Data integration
+   - Bulid the business object
+   - choose type : dimension vs fact
+   - rename to friendly names
+
+#### Validate
+- [X] Data integration checks
+
+#### Document
+- Create data model
+    - [X] Star Schema : simple, easy, fact and dimension
+    - Snowflake Schema : complex, large datasets, fact, dimension and subdimensions
+- Create data catalog
+- Relate to the data flow
+
+#### Version control
+- Commit and push to GH.
 
 
+### Dimension vs Fact
 
+#### Dimensions
 
+Give descriptive information that give context to the data.
+- Who What Where
+
+####  Fact
+Quantitative information that repersents events.
+- How much? How many?
+- Connect to the surrogate keys in the dimension tables using the surrogate keys.
+
+#### Making a surrogate key
+- ROW_Number window function

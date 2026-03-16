@@ -79,3 +79,25 @@ FROM silver.erp_loc_a101;
 SELECT DISTINCT
 cntry
 FROM silver.erp_loc_a101;
+
+-- erp_px_cat_g1v2
+
+-- Spaces?
+SELECT *
+FROM silver.erp_px_cat_g1v2
+WHERE cat != TRIM(cat) OR subcat != TRIM(subcat) OR maintenance != TRIM(maintenance);
+
+-- Standardisation & consistency
+SELECT DISTINCT
+cat
+FROM silver.erp_px_cat_g1v2
+ORDER BY cat;
+
+SELECT DISTINCT
+subcat
+FROM silver.erp_px_cat_g1v2
+ORDER BY subcat;
+
+SELECT DISTINCT
+maintenance
+FROM silver.erp_px_cat_g1v2;
