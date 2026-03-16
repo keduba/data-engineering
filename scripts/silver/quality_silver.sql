@@ -60,3 +60,22 @@ from silver.crm_sales_details
 WHERE sls_sales != sls_quantity * sls_price
 OR sls_sales IS NULL OR sls_quantity IS NULL OR sls_price IS NULL
 OR sls_sales <= 0 or sls_quantity <= 0 or sls_price <= 0;
+
+SELECT 'ERP' AS Message;
+
+SELECT DISTINCT
+bdate
+FROM silver.erp_cust_az12
+WHERE bdate < '1924-01-01' OR bdate > SYSDATE();
+
+SELECT DISTINCT gen
+FROM silver.erp_cust_az12;
+
+SELECT
+cid
+FROM silver.erp_loc_a101;
+
+-- cntry
+SELECT DISTINCT
+cntry
+FROM silver.erp_loc_a101;

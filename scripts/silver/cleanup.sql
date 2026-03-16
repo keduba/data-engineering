@@ -156,7 +156,89 @@ END AS sls_sales,
 sls_quantity,
 CASE WHEN sls_price IS NULL OR sls_price <= 0
      THEN sls_sales / NULLIF(sls_quantity, 0)
--- WHEN sls_price < 0 THEN ABS(sls_price)
-ELSE sls_price
+     ELSE sls_price
 END AS sls_price
 FROM bronze.crm_sales_details;
+
+-- erp_cust_az12
+-- cid
+Select
+cid
+FROM bronze.erp_cust_az12
+WHERE cid LIKE 'AW000%';
+
+-- bdate
+SELECT DISTINCT
+bdate
+FROM bronze.erp_cust_az12
+WHERE bdate < '1924-01-01' OR bdate > SYSDATE();
+
+-- Data Standardisation & Consistency
+SELECT DISTINCT gen
+FROM bronze.erp_cust_az12;
+
+-- FIX
+SELECT
+CASE WHEN cid LIKE 'NAS%' THEN SUBSTRING(cid, 4, LENGTH(cid))
+     ELSE cid
+END AS cid,
+CASE WHEN bdate > SYSDATE() THEN NULL
+ELSE bdate
+END AS bdate,
+CASE WHEN UPPER(TRIM(gen)) IN ('F', 'FEMALE') THEN 'Female'
+     WHEN UPPER(TRIM(gen)) IN ('M', 'MALE') THEN 'Male'
+     ELSE 'NA'
+END AS gen
+FROM bronze.erp_cust_az12;
+
+
+-- erp_loc_a101
+-- cid
+SELECT
+cid
+FROM bronze.erp_loc_a101;
+
+-- cntry
+SELECT DISTINCT
+cntry
+FROM bronze.erp_loc_a101;
+
+
+-- FIX
+SELECT
+REPLACE(cid,'-', '') cid,
+CASE WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+     WHEN TRIM(cntry) IN ('US', 'USA') THEN 'United States'
+     WHEN TRIM(cntry) = '' OR cntry IS NULL THEN 'NA'
+     ELSE TRIM(cntry)
+END AS cntry -- Normalise and standardise cntry
+FROM bronze.erp_loc_a101;
+
+
+--- erp_px_cat_g1v2
+SELECT
+id,
+cat,
+subcat,
+maintenance
+FROM bronze.erp_px_cat_g1v2;
+
+-- Spaces?
+SELECT *
+FROM bronze.erp_px_cat_g1v2
+WHERE cat != TRIM(cat) OR subcat != TRIM(subcat) OR maintenance != TRIM(maintenance);
+
+-- Standardisation & consistency
+SELECT DISTINCT
+cat
+FROM bronze.erp_px_cat_g1v2
+ORDER BY cat;
+
+SELECT DISTINCT
+subcat
+FROM bronze.erp_px_cat_g1v2
+ORDER BY subcat;
+
+SELECT DISTINCT
+maintenance
+FROM bronze.erp_px_cat_g1v2;

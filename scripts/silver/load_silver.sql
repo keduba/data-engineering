@@ -80,7 +80,6 @@ CAST(
     AS DATE) AS prd_end_dt
 FROM bronze.crm_prd_info;
 
-
 TRUNCATE TABLE silver.crm_sales_details;
 INSERT INTO silver.crm_sales_details (
     sls_ord_num,
@@ -93,7 +92,6 @@ INSERT INTO silver.crm_sales_details (
     sls_quantity,
     sls_price
 )
-
 SELECT
 sls_ord_num,
 sls_prd_key,
@@ -121,3 +119,53 @@ CASE WHEN sls_price IS NULL OR sls_price <= 0
 ELSE sls_price
 END AS sls_price
 FROM bronze.crm_sales_details;
+
+
+TRUNCATE TABLE silver.erp_cust_az12;
+INSERT INTO silver.erp_cust_az12 (
+    cid,
+    bdate,
+    gen
+)
+SELECT
+CASE WHEN cid LIKE 'NAS%' THEN SUBSTRING(cid, 4, LENGTH(cid))
+     ELSE cid
+END AS cid, -- clean up the cid
+CASE WHEN bdate > SYSDATE() THEN NULL --future birthdates
+ELSE bdate
+END AS bdate,
+CASE WHEN UPPER(TRIM(gen)) IN ('F', 'FEMALE') THEN 'Female'
+     WHEN UPPER(TRIM(gen)) IN ('M', 'MALE') THEN 'Male'
+     ELSE 'NA'
+END AS gen -- standardise the gender
+FROM bronze.erp_cust_az12;
+
+
+TRUNCATE TABLE silver.erp_loc_a101;
+INSERT INTO silver.erp_loc_a101 (
+    cid,
+    cntry
+)
+SELECT
+REPLACE(cid,'-', '') cid,
+CASE WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+     WHEN TRIM(cntry) IN ('US', 'USA') THEN 'United States'
+     WHEN TRIM(cntry) = '' OR cntry IS NULL THEN 'NA'
+     ELSE TRIM(cntry)
+END AS cntry
+FROM bronze.erp_loc_a101;
+
+
+TRUNCATE TABLE silver.erp_px_cat_g1v2;
+INSERT INTO silver.erp_px_cat_g1v2 (
+    id,
+    cat,
+    subcat,
+    maintenance
+)
+SELECT
+id,
+cat,
+subcat,
+maintenance
+FROM bronze.erp_px_cat_g1v2;
